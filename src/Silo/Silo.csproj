@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Silo</RootNamespace>
+    <!-- The executable is called "silo" so it can be run as "sudo ./silo list". -->
+    <AssemblyName>silo</AssemblyName>
+    <!-- Silo only works on Linux (namespaces, cgroups v2), so linux-x64 is the
+         only target. The publish command is in the README. -->
+    <RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- The bash helper scripts must sit next to the executable, because Silo
+       looks for them in Path.Combine(AppContext.BaseDirectory, "helpers"). -->
+  <ItemGroup>
+    <None Include="helpers/*.sh" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

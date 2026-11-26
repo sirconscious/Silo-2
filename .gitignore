@@ -1,0 +1,8 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Rider / IDE settings
+.idea/
+*.user
